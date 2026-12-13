@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .head{
+             background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQt45ThJcLNgtMhitarO4N9mJCKrPwSaSO3R7434d5Fw&s=10");
+            height: 800px;
+            width: 1500px;
+           
+          padding-top: 100px;
+          background-repeat: no-repeat;
+          background-size: cover;
+        }
+        .par20{
+            color: white;
+            margin-left: 30px;
+            font-size: 25px;
+        }
+        h1{
+            margin-top: 30px;
+            color: aqua;
+            margin-left: 30px;
+        }
+        body{
+            background-color: rgb(2, 25, 75);
+        }
+      
+
+        .container {
+            width: 85%;
+            margin: auto;
+            padding: 40px 0;
+        }
+
+        h2 {
+            text-align: center;
+            color: #42e6e6;
+            margin-bottom: 25px;
+            font-size: 25px;
+        }
+
+        /* Category Buttons */
+
+        .categories {
+            background-color: #22dada;
+            display: flex;
+            width: 100%;
+            border: 1px solid #54bfc8;
+            margin-bottom: 60px;
+        }
+
+        .categories button {
+            flex: 1;
+            padding: 20px;
+            background: transparent;
+            border: none;
+            border-right: 1px solid #54bfc8;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .categories button.active,
+        .categories button:hover {
+            background: #24d5d5;
+            color: #06233c;
+        }
+
+        /* Article Section */
+
+        .article {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #a3b8d0;
+        }
+         footer {
+              background-color: black;      
+            color: white;
+            padding: 60px 10%;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .logo {
+            font-size: 38px;
+            font-weight: bold;
+            line-height: 1.1;
+            margin-right: 40px;
+        }
+
+        .logo span {
+            display: block;
+            margin-left: 100px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .footer-column h2 {
+            font-size: 28px;
+            font-weight: normal;
+            border-bottom: 1px solid white;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .footer-column a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .footer-column a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #aaa;
+            margin-top: 70px;
+            padding-top: 20px;
+        }
+
+        .footer-bottom a {
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            margin-right: 20px;
+        }
+
+        @media(max-width: 768px) {
+            .footer-container {
+                flex-direction: column;
+            }
+
+            .logo {
+                margin-bottom: 20px;
+            }
+
+            .footer-column h2 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+<body>
+   <div class="head"><h1>Travel Policy</h1>
+    <p class="par20">Explore our posts on business travel <br>
+      One where you can get tips and advice. Book<br>
+     top brands, manage company travel, and earn <br>
+      reward points.</p>
+    </div>
+        <div class="container">
+
+        <h2>CATEGORIES</h2>
+
+        <div class="categories">
+            <button><a href="finalproject2.html">ALL</a></button>
+            <button><a href="duty.html">duty of Care</a></button>
+            <button><a href="travelpolicy.html">Travel Policy</a></button>
+        </div>
+
+   
+
+        <div class="article" data-category="travel">
+
+            <img src="https://one.altour.com/hs-fs/hubfs/ALTOUR%20One%20Landing%20Page%20(2).png?width=348&height=348&name=ALTOUR%20One%20Landing%20Page%20(2).png" alt="Travel Policy">
+
+            <div class="content">
+
+                <span class="tag">TRAVEL POLICY</span>
+
+                <div class="date">June 2, 2026</div>
+
+                <h3>
+                    How ALTOUR One handles policy compliance
+                </h3>
+
+                <p>
+                    ALTOUR One helps to keep corporate travel in
+                    policy without locking down choice. The approach
+                    is simple: compliance is a design outcome, not
+                    an enforcement strategy. Here we dive into why
+                    open inventory drives higher compliance than
+                    closed systems do.
+                </p>
+
+                <a href="#" class="learn">LEARN MORE</a>
+
+            </div>
+        </div> 
+
+            <footer>
+
+    <div class="footer-container">
+
+        <div class="logo">
+            ALTOUR
+            <span>ONE</span>
+        </div>
+
+        <div class="footer-column">
+            <h2>ALTOUR One</h2>
+            <a href="#">Product and Features</a>
+            <a href="#">Knowledge Hub</a>
+            <a href="#">ALTOUR Vacations</a>
+        </div>
+
+        <div class="footer-column">
+            <h2>Our Group</h2>
+            <a href="#">ALTOUR</a>
+            <a href="#">Internova</a>
+        </div>
+
+        <div class="footer-column">
+            <h2>Contact Us</h2>
+            <a href="#">Contact Us</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms & Conditions</a>
+        <a href="#">Modern Slavery Statement</a>
+        <a href="#">Sherpa Travel Portal</a>
+    </div>
+
+</footer>
+</body>
+</html>

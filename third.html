@@ -1,0 +1,459 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+      <style>
+          * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #ffffff;
+      background-color: #0b161c;
+      /* Recreating the dark navy/teal atmospheric gradient background */
+      background-image: 
+        radial-gradient(circle at 15% 45%, rgba(164, 114, 78, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 80% 70%, rgba(18, 92, 118, 0.45) 0%, transparent 55%),
+        linear-gradient(135deg, #121518 0%, #091d26 50%, #0d3242 100%);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    /* Navigation Bar */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 6%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-size: 16px;
+      letter-spacing: 3px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      color: #e0e6ed;
+    }
+
+    .logo span {
+      display: block;
+      font-weight: 300;
+    }
+
+    .logo strong {
+      font-weight: 600;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 400;
+      transition: opacity 0.2s;
+    }
+
+    nav a:hover {
+      opacity: 0.8;
+    }
+
+    .nav-btn {
+      background-color: #26c6da;
+      color: #072129;
+      padding: 8px 22px;
+      border-radius: 3px;
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* Main Content Grid */
+    .container {
+      max-width: 1280px;
+      margin: 20px auto 60px;
+      padding: 0 6%;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    /* Left Column */
+    .left-col {
+      padding-top: 10px;
+    }
+
+    .eyebrow {
+      font-size: 14px;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 52px;
+      font-weight: 300;
+      line-height: 1.15;
+      margin-bottom: 24px;
+      letter-spacing: -0.5px;
+    }
+
+    .left-col p {
+      font-size: 14.5px;
+      color: #cbd5e1;
+      margin-bottom: 20px;
+      max-width: 480px;
+      line-height: 1.6;
+    }
+
+    .section-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 32px;
+      margin-bottom: 14px;
+    }
+
+    .sub-bold {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 16px;
+    }
+
+    .benefits-list {
+      list-style: none;
+      max-width: 480px;
+    }
+
+    .benefits-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 14px;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .benefits-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #ffffff;
+    }
+
+    .benefits-list strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Right Column - Form Card */
+    .form-card {
+      background-color: rgba(10, 26, 36, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 6px;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .form-header {
+      background-color: #29c5d8;
+      color: #062129;
+      text-align: center;
+      padding: 20px;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .form-body {
+      padding: 32px 36px;
+    }
+
+    .form-intro {
+      font-size: 15px;
+      color: #f1f5f9;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 12.5px;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+    }
+
+    .required-tag {
+      color: #29c5d8;
+      font-size: 11.5px;
+      margin-left: 2px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      background-color: rgba(15, 35, 48, 0.5);
+      border: 1px solid #29c5d8;
+      border-radius: 3px;
+      padding: 10px 12px;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: box-shadow 0.2s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      box-shadow: 0 0 0 2px rgba(41, 197, 216, 0.3);
+    }
+
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://w3.org' viewBox='0 0 24 24' fill='none' stroke='%2329c5d8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 16px;
+      color: #94a3b8;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 75px;
+    }
+
+    /* Consent & Legal Text */
+    .legal-text {
+      font-size: 11px;
+      color: #cbd5e1;
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    .legal-text a {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      margin-top: 2px;
+      accent-color: #29c5d8;
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .checkbox-group label {
+      font-size: 11.5px;
+      color: #e2e8f0;
+      margin-bottom: 0;
+      cursor: pointer;
+    }
+
+    /* reCAPTCHA Mock Badge */
+    .recaptcha-badge {
+      display: inline-flex;
+      align-items: center;
+      background: #f9f9f9;
+      color: #555;
+      border-radius: 3px;
+      padding: 6px 10px;
+      font-size: 10px;
+      margin-top: 6px;
+      margin-bottom: 20px;
+      gap: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+
+    .recaptcha-icon {
+      width: 24px;
+      height: 24px;
+      background: #1a73e8;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 12px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background-color: #29c5d8;
+      color: #062129;
+      border: none;
+      border-radius: 3px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .submit-btn:hover {
+      background-color: #22b0c2;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 900px) {
+      .container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      h1 {
+        font-size: 40px;
+      }
+      nav {
+        gap: 20px;
+      }
+    }
+    
+    </style>
+</head>
+<body>
+      <!-- Navigation Header -->
+  <header>
+    <div class="logo">
+      <span>ALTOUR</span>
+      <strong>ONE</strong>
+    </div>
+    <nav>
+      <a href="#product">Product</a>
+      <a href="#solutions">Solutions</a>
+      <a href="#resources">Resources</a>
+      <a href="#altour" class="nav-btn">ALTOUR</a>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    
+    <!-- Left Column: Marketing Copy -->
+    <section class="left-col">
+      <div class="eyebrow">ALTOUR One | Finance Professional</div>
+      <h1>Gain full visibility when it comes to travel.</h1>
+      
+      <p>Every time an employee books on consumer sites, you pay retail. No supplier leverage. No negotiated rates. No data to benchmark against. That's not a people problem, it's a visibility problem. ALTOUR One replaces fragmented consumer bookings with a single marketplace where policy enforces itself and savings are documented, not estimated.</p>
+      
+      <p>While still keeping loyalty points from your travelers preferred brands.</p>
+
+      <div class="section-title">The ALTOUR One Difference.</div>
+      <div class="sub-bold">Spend controls. Policy enforcement. Real-time reporting.</div>
+
+      <ul class="benefits-list">
+        <li><strong>Up to 20% savings</strong> from a marketplace of air, hotel and ground suppliers.</li>
+        <li><strong>Accelerates adoption</strong> by booking brands they love that adhere to your travel guidelines.</li>
+        <li><strong>24/7 live agent support</strong> through experienced agents via live chat, email or phone.</li>
+        <li><strong>Data driven reporting</strong> offering you traveler insights and spend across every journey.</li>
+        <li><strong>Duty of care is built in</strong> to keep your travelers safe and give you oversight of where your travelers are, should the worst happen.</li>
+      </ul>
+    </section>
+
+    <!-- Right Column: Lead Capture Form -->
+    <section class="form-card">
+      <div class="form-header">
+        Connect with ALTOUR One
+      </div>
+      
+      <div class="form-body">
+        <p class="form-intro">Experience ALTOUR One firsthand with a demo of the platform.</p>
+
+        <form action="#" method="POST">
+          <div class="form-group">
+            <label for="firstName">First name <span class="required-tag">* required</span></label>
+            <input type="text" id="firstName" name="firstName" required>
+          </div>
+
+          <div class="form-group">
+            <label for="lastName">Last name <span class="required-tag">* required</span></label>
+            <input type="text" id="lastName" name="lastName" required>
+          </div>
+
+          <div class="form-group">
+            <label for="company">Company Name <span class="required-tag">* required</span></label>
+            <input type="text" id="companyName" name="companyName" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email <span class="required-tag">* required</span></label>
+            <input type="text" id="email" name="email" required>
+
+          </div>
+
+          <div class="form-group">
+            <label for="number">Phone Number <span class="required-tag">* required</span></label>
+            <input type="text" id="phoneNumber" name="phoneNumber" required>
+
+          </div>
+          <div class="form-group">
+            <label for="customer">Are you an ALTOUR customer?</label>
+            <select name="customer" id="customer">
+              <option value="" disabled selected>Please select</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message <span class="required-tag"></span></label>
+            <input type="text" id="message" name="message" required>
+
+          </div>
+
+          <p class="consent-text">
+             By checking the boxes below, you agree to receive communications from ALTOUR. You can unsubscribe anytime.
+
+          </p>
+          <div class="checkbox-wrapper">
+            <input type="checkbox" id="commsConsent" name="commsConsent">
+            <label for="agree">I agree to receive other communications from ALTOUR.</label>
+
+            </div>
+                <p>We care about your privacy. Learn how we handle your data in our <a href="#">Privacy Policy</a>.</p>
+          
+          <p>To deliver your service, we need your permission to store and process your personal data.</p>
+        </div>
+
+        <!-- Placeholder for Google reCAPTCHA widget -->
+        <div class="recaptcha-placeholder">
+          <span class="recaptcha-badge">protected by reCAPTCHA</span>
+          <span>Privacy - Terms</span>
+        </div>
+
+        <button type="submit" class="submit-btn">Submit</button>
+      </form>
+    </div>
+  </div>
+
+            
+</body>
+</html>
